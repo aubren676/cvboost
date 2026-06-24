@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto y Soporte Premium - CVBoost</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f1f5f9;
+            margin: 0;
+            padding: 40px 20px;
+            color: #1e293b;
+            text-align: center;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            text-align: left;
+        }
+        h1 { margin-bottom: 10px; color: #0f172a; text-align: center; font-size: 24px; }
+        p { color: #64748b; margin-bottom: 25px; font-size: 15px; text-align: center; line-height: 1.5; }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #334155;
+            font-size: 14px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #1e293b;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #ea580c;
+            box-shadow: 0 0 0 3px rgb(234 88 12 / 0.15);
+        }
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Estilos para el campo de archivo adjunto */
+        input[type="file"] {
+            padding: 8px;
+            background: #f8fafc;
+            cursor: pointer;
+        }
+        
+        .btn-submit {
+            background-color: #ea580c;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.2s;
+            text-align: center;
+            display: block;
+        }
+        .btn-submit:hover { background-color: #c2410c; }
+        
+        /* 🟢 ESTILOS DEL SECTOR DE WHATSAPP PREMIUM */
+        .whatsapp-premium-box {
+            margin-top: 25px;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .whatsapp-premium-box p {
+            margin: 0 0 12px 0;
+            color: #166534;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .btn-whatsapp {
+            background-color: #22c55e;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.2s;
+        }
+        .btn-whatsapp:hover { background-color: #16a34a; }
+
+        .links-nav {
+            margin-top: 25px;
+            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 15px;
+        }
+        .link-item { color: #2563eb; text-decoration: none; font-weight: 600; }
+        .link-item:hover { text-decoration: underline; }
+
+        /* Estilos para la pantalla de Bloqueo Acceso Denegado */
+        #bloqueo-premium {
+            display: none;
+            text-align: center;
+        }
+        .lock-icon { font-size: 60px; color: #ef4444; margin-bottom: 20px; }
+        .btn-upgrade {
+            background-color: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            display: block;
+            margin-top: 20px;
+        }
+        .btn-upgrade:hover { background-color: #1d4ed8; }
+
+        /* Ocultamos el formulario de soporte por defecto */
+        #contenido-soporte { display: none; }
+    </style>
+</head>
+<body>
+
+    <!-- 🔒 PANTALLA DE ACCESO RESTRINGIDO -->
+    <div class="container" id="bloqueo-premium">
+        <div class="lock-icon">🔒</div>
+        <h1>Acceso Restringido</h1>
+        <p>El formulario de soporte personalizado y revisión técnica de palabras clave está reservado exclusivamente para los clientes de nuestro <strong>Plan Premium ($9.99)</strong>.</p>
+        <p>Si ya realizaste tu pago Premium, por favor ingresa usando el enlace oficial desde la pantalla de confirmación de tu compra.</p>
+        <a href="opciones.html" class="btn-upgrade">Ver Planes Disponibles</a>
+    </div>
+
+    <!-- 💎 FORMULARIO EXCLUSIVO PREMIUM -->
+    <div class="container" id="contenido-soporte">
+        <h1>Soporte Exclusivo Premium</h1>
+        <p>Como cliente VIP, tienes acceso directo a nuestro equipo para resolver dudas o ayudarte a validar la compatibilidad de tu CV.</p>
+
+        <form id="form-contacto">
+            <div class="form-group">
+                <label for="nombre">Nombre Completo</label>
+                <input type="text" id="nombre" placeholder="Ej. Juan Pérez" required>
+            </div>
+
+            <div class="form-group">
+                <label for="correo">Correo Electrónico</label>
+                <input type="email" id="correo" placeholder="ejemplo@correo.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="asunto">¿En qué área necesitas ayuda técnica?</label>
+                <select id="asunto" required>
+                    <option value="" disabled selected>Selecciona una opción</option>
+                    <option value="error-descarga">Problema descargando la Biblioteca Completa</option>
+                    <option value="ayuda-ats">Dudas optimizando mi perfil con palabras clave</option>
+                    <option value="revision-frases">Revisión de frases de impacto para mi área</option>
+                    <option value="otro">Otro motivo técnico</option>
+                </select>
+            </div>
+
+            <!-- 📄 NUEVO CAMPO: ADJUNTAR CURRÍCULUM -->
+            <div class="form-group">
+                <label for="adjunto-cv">Adjunta tu Currículum Actual (Opcional)</label>
+                <input type="file" id="adjunto-cv" accept=".pdf,.doc,.docx">
+                <small style="color: #64748b; display: block; margin-top: 4px; font-size: 11px;">Formatos permitidos: PDF, Word (.doc, .docx)</small>
+            </div>
+
+            <div class="form-group">
+                <label for="mensaje">Escribe detalladamente tu consulta</label>
+                <textarea id="mensaje" placeholder="Describe aquí tu duda paso a paso..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">Enviar Mensaje de Soporte</button>
+        </form>
+
+        <!-- 🟢 NUEVO BLOQUE: SOPORTE ASISTIDO POR WHATSAPP -->
+        <div class="whatsapp-premium-box">
+            <p>⚡ ¿Prefieres asistencia inmediata por chat?</p>
+            <!-- Reemplaza el número 50600000000 por tu número real con código de país si gustes -->
+            <a href="https://wa.me/50600000000?text=Hola,%20soy%20cliente%20Premium%20de%20CVBoost%20y%20necesito%20ayuda%20con%20mi%20CV" target="_blank" class="btn-whatsapp">
+                💬 Contactar por WhatsApp VIP
+            </a>
+        </div>
+
+        <div class="links-nav">
+            <a href="index.html" class="link-item">← Volver al Inicio</a>
+            <a href="opciones.html" class="link-item">Cambiar de Plan</a>
+        </div>
+    </div>
+
+    <script>
+        // Sistema de verificación de seguridad por URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const planAdquirido = urlParams.get('plan');
+
+        if (planAdquirido && planAdquirido.trim().toLowerCase() === 'premium') {
+            document.getElementById('contenido-soporte').style.display = 'block';
+        } else {
+            document.getElementById('bloqueo-premium').style.display = 'block';
+        }
+
+        // Manejo del formulario de envío de soporte
+        document.getElementById('form-contacto').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nombre = document.getElementById('nombre').value;
+            const correo = document.getElementById('correo').value;
+            const asunto = document.getElementById('asunto').value;
+            const fileInput = document.getElementById('adjunto-cv');
+
+            let mensajeAdjunto = "";
+            if(fileInput.files.length > 0) {
+                mensajeAdjunto = ` y el archivo "${fileInput.files[0].name}" listo para revisión`;
+            }
+
+            alert(`¡Excelente ${nombre}! Tu solicitud Premium sobre "${asunto}" ha sido priorizada${mensajeAdjunto}. Te contactaremos de inmediato al correo: ${correo}`);
+            this.reset();
+        });
+    </script>
+</body>
+</html>

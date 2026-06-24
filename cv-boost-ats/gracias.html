@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Gracias por tu compra! - CVBoost</title>
+    <div class="card" style="margin-top: 20px; text-align: left;">
+    <h3>🚀 3 Pasos para asegurar tu éxito:</h3>
+    <ol>
+        <li><strong>Guarda tus plantillas:</strong> No las dejes en la carpeta de descargas, muévelas a una carpeta segura.</li>
+        <li><strong>Usa el formato correcto:</strong> Asegúrate de usar la guía de fuentes incluida para que los robots ATS lean tu información perfectamente.</li>
+        <li><strong>¿Dudas técnicas?:</strong> Recuerda que tienes soporte VIP. Si te atascas, escríbenos a nuestro <a href="registro.html?plan=premium">Formulario de Soporte Premium</a>.</li>
+    </ol>
+</div>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f1f5f9;
+            margin: 0;
+            padding: 40px 20px;
+            color: #1e293b;
+            text-align: center;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+        .icon { font-size: 60px; color: #10b981; margin-bottom: 20px; }
+        h1 { margin-bottom: 10px; color: #0f172a; }
+        p { color: #64748b; margin-bottom: 30px; font-size: 16px; }
+        
+        .download-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .download-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+        .template-name { font-weight: 600; color: #334155; text-align: left; }
+        
+        .btn-download {
+            background-color: #ea580c;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            display: inline-block;
+            white-space: nowrap;
+        }
+        .btn-download:hover { background-color: #c2410c; }
+        .btn-back { color: #2563eb; text-decoration: none; font-weight: 600; }
+        
+        /* Contenedor de Soporte Premium */
+        .soporte-premium-box {
+            margin-top: 25px;
+            background: #eff6ff;
+            border: 1px dashed #bfdbfe;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .soporte-premium-box p {
+            margin: 0 0 15px 0;
+            color: #1e40af;
+            font-weight: 600;
+            font-size: 15px;
+        }
+        .btn-soporte {
+            background-color: #2563eb;
+        }
+        .btn-soporte:hover {
+            background-color: #1d4ed8;
+        }
+        
+        /* Ocultamos los bloques por defecto */
+        #bloque-basico, #bloque-premium { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="icon">🎉</div>
+        <h1>¡Pago verificado con éxito!</h1>
+        <p>Gracias por tu compra. Ya puedes descargar el material exclusivo optimizado para superar filtros ATS:</p>
+
+        <div class="download-list">
+            <div id="bloque-basico">
+                <div class="download-item">
+                    <span class="template-name">📄 Pack de 3 Plantillas ATS (Word .docx) + Guía Paso a Paso</span>
+                    <a href="./plan-basico/pack-plantillas-ats.zip" download class="btn-download">Descargar Pack</a>
+                </div>
+            </div>
+
+            <div id="bloque-premium">
+                <div class="download-item">
+                    <span class="template-name">💎 Pack Premium Todo Incluido (3 Plantillas + Biblioteca de Redacción Avanzada)</span>
+                    <a href="./plan-premium/pack-premium-completo.zip" download class="btn-download">Descargar Todo</a>
+                </div>
+                
+                <div class="soporte-premium-box">
+                    <p>¿Tienes dudas técnicas sobre cómo inyectar tus palabras clave o redactar tus logros?</p>
+                    <a href="registro.html?plan=premium" class="btn-download btn-soporte">Contactar Soporte VIP</a>
+                </div>
+            </div>
+        </div>
+
+        <a href="index.html" class="btn-back">← Volver al inicio</a>
+    </div>
+
+    <script>
+        // Forzar lectura limpia de parámetros de la URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const planAdquirido = urlParams.get('plan');
+
+        // Validamos limpiando espacios en blanco o caracteres invisibles
+        if (planAdquirido && planAdquirido.trim().toLowerCase() === 'premium') {
+            document.getElementById('bloque-premium').style.display = 'block';
+            document.getElementById('bloque-basico').style.display = 'none';
+        } else {
+            document.getElementById('bloque-basico').style.display = 'block';
+            document.getElementById('bloque-premium').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mejora tu CV - Opciones Disponibles</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f1f5f9;
+            margin: 0;
+            padding: 40px 20px;
+            color: #1e293b;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header h1 { color: #0f172a; margin-bottom: 10px; }
+        .header p { color: #64748b; font-size: 16px; }
+
+        .pricing-container {
+            display: flex;
+            gap: 25px;
+            max-width: 1000px;
+            margin: 0 auto 40px auto;
+            align-items: stretch;
+        }
+
+        /* Convertimos la tarjeta en un bloque interactivo nativo */
+        .price-card {
+            flex: 1;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            border: 2px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            text-decoration: none; /* Quita el subrayado azul de los enlaces */
+            color: inherit; /* Mantiene los colores de texto originales */
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .price-card:hover {
+            border-color: #ea580c;
+            transform: translateY(-4px);
+        }
+
+        .price-card.featured {
+            border-color: #ea580c;
+            background-color: #fff7ed;
+        }
+        
+        .badge {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background-color: #ea580c;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .price-card h3 { margin: 0 0 10px 0; color: #0f172a; font-size: 20px; }
+        .price { font-size: 32px; font-weight: 800; color: #1e293b; margin-bottom: 20px; }
+        .price span { font-size: 14px; font-weight: normal; color: #64748b; }
+
+        .features-list {
+            margin: 0 0 30px 0;
+            padding-left: 20px;
+            font-size: 14px;
+            color: #475569;
+            line-height: 1.8;
+            flex-grow: 1;
+        }
+        
+        .btn-fake-pay {
+            width: 100%;
+            background-color: #2563eb;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 14px;
+            margin-top: auto;
+            box-sizing: border-box;
+        }
+        .price-card.featured .btn-fake-pay {
+            background-color: #ea580c;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>💎 Elige tu Plan de Optimización Profesional</h1>
+        <p>Haz clic en la tarjeta del plan que prefieres para abrir la pestaña de pago seguro de PayPal.</p>
+    </div>
+
+    <div class="pricing-container">
+
+        <a href="https://www.paypal.com/ncp/payment/QKA5EWR32WYKL" target="_blank" class="price-card">
+            <h3>Pack Plantillas ATS</h3>
+            <div class="price">$4.99 <span>Pago único</span></div>
+            <ul class="features-list">
+                <li>✅ 3 Formatos de Word (.docx) autorizados para ATS.</li>
+                <li>✅ Estructura limpia (Alineación izquierda y una sola columna).</li>
+                <li>✅ Guía paso a paso para insertar tus palabras clave faltantes.</li>
+                <li>❌ Sin revisión manual.</li>
+            </ul>
+            <div class="btn-fake-pay">Comprar Pack</div>
+        </a>
+
+        <a href="https://www.paypal.com/ncp/payment/JBVJUQSXGVCP8" target="_blank" class="price-card featured">
+            <span class="badge">MÁS POPULAR</span>
+            <h3>Plan Corrección + Guía</h3>
+            <div class="price">$9.99 <span>Pago único</span></div>
+            <ul class="features-list">
+                <li>✅ <strong>Todo lo del Pack de Plantillas.</strong></li>
+                <li>✅ Biblioteca de frases profesionales y verbos de acción.</li>
+                <li>✅ Plantillas optimizadas para perfiles de ventas y administración.</li>
+                <li>✅ Ejemplos reales de perfiles profesionales ganadores.</li>
+            </ul>
+            <div class="btn-fake-pay">Comprar Plan Premium</div>
+        </a>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CVBoost - Optimizador de Currículum ATS</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f1f5f9;
+            margin: 0;
+            padding: 20px;
+            color: #1e293b;
+        }
+
+        .app-header {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .sales-intro {
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+            text-align: center;
+            color: #475569;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+        }
+        .sales-intro h2 {
+            margin-top: 0;
+            color: #0f172a;
+            font-size: 22px;
+        }
+
+        .dashboard-container {
+            display: flex;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .main-panel {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .side-panel {
+            flex: 1;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            height: fit-content;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+
+        .score-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f1f5f9;
+            margin-bottom: 20px;
+        }
+
+        .gauge-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .gauge {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: conic-gradient(#e2e8f0 0deg, #e2e8f0 360deg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.4s ease;
+        }
+
+        .gauge-center {
+            width: 120px;
+            height: 120px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .score-number {
+            font-size: 38px;
+            font-weight: 800;
+            color: #1e293b;
+        }
+
+        .tags-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .tags-box {
+            padding: 20px;
+            border-radius: 8px;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .found-box { background-color: #f0fdf4; border: 1px solid #bbf7d0; }
+        .missing-box { background-color: #fff7ed; border: 1px solid #ffedd5; }
+
+        .tags-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            resize: none;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border-radius: 6px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .btn-primary { background-color: #2563eb; color: white; }
+        .btn-primary:hover { background-color: #1d4ed8; }
+
+        #pantalla-resultados { display: none; }
+
+        #pantalla-carga {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #e2e8f0;
+            border-top: 5px solid #ea580c;
+            border-radius: 50%;
+            margin: 0 auto 20px auto;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .extra-sections {
+            max-width: 1200px;
+            margin: 40px auto 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .section-title {
+            font-size: 20px;
+            color: #0f172a;
+            margin-bottom: 15px;
+            margin-top: 0;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+        }
+        .testimonial-card {
+            background: #f8fafc;
+            border-left: 4px solid #ea580c;
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        .testimonial-author {
+            font-weight: bold;
+            color: #334155;
+            margin-top: 8px;
+            display: block;
+            font-size: 12px;
+        }
+        details {
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        summary {
+            font-weight: 600;
+            color: #334155;
+            outline: none;
+        }
+        details p {
+            margin: 10px 0 0 0;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        .app-footer {
+            margin-top: 50px;
+            padding: 20px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 13px;
+            color: #64748b;
+            text-align: center;
+        }
+        .footer-links {
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            align-items: center;
+        }
+        .footer-link {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .footer-link:hover {
+            text-decoration: underline;
+        }
+        /* Estilo del botón resaltado */
+        .highlight-link {
+            background-color: #ea580c;
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+        }
+        .highlight-link:hover {
+            background-color: #c2410c;
+            color: white;
+        }
+        
+        .legal-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 550px;
+            max-height: 70vh;
+            overflow-y: auto;
+            text-align: left;
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+        }
+        .btn-close-modal {
+            background-color: #0f172a;
+            color: white;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 15px;
+            font-size: 13px;
+            border: none;
+            cursor: pointer;
+            width: auto;
+        }
+    </style>
+
+    <script src="https://www.paypal.com/sdk/js?client-id=BAAAGE1RxhFd9qRfha6jDPKdPRtBfUa_rQk9I_EkXtcGXhMcjjwPoCZK1Ih4IMjv6W3ymaHHq_1BZFw4&components=hosted-buttons&disable-funding=venmo&currency=USD"></script>
+</head>
+<body>
+
+    <div class="app-header">
+        <h1>🚀 CVBoost</h1>
+        <p>Optimiza tu currículum para burlar los filtros ATS de las empresas</p>
+    </div>
+
+    <div class="sales-intro">
+        <h2>¿Tu CV llega al buzón pero nunca te llaman?</h2>
+        <p style="margin-bottom: 0;">El 75% de los currículums son descartados automáticamente por robots (filtros ATS) antes de que un reclutador humano los vea. <strong>CVBoost</strong> te ayuda a identificar exactamente qué palabras clave le faltan a tu perfil para pasar esa primera barrera.</p>
+    </div>
+
+    <div class="dashboard-container">
+        <main class="main-panel">
+            <div id="pantalla-carga" class="card">
+                <div class="spinner"></div>
+                <h3 style="color: #0f172a; margin-bottom: 5px;">Analizando compatibilidad...</h3>
+                <p style="color: #64748b; font-size: 14px; margin: 0;">El motor inteligente está contrastando tus palabras clave con los requisitos corporativos.</p>
+            </div>
+
+            <div id="pantalla-resultados" class="card">
+                <div class="score-section">
+                    <div class="gauge-container">
+                        <div class="gauge" id="medidor-progreso">
+                            <div class="gauge-center">
+                                <div id="porcentaje" class="score-number">0%</div>
+                            </div>
+                        </div>
+                    </div>
+                    <p style="margin: 5px 0 0 0; font-weight: 600; color: #64748b;">Compatibilidad General con la Vacante</p>
+                </div>
+
+                <div class="tags-grid">
+                    <div class="tags-box found-box">
+                        <h3 style="margin-top:0;">Palabras Clave Encontradas</h3>
+                        <div id="container-encontradas" class="tags-flex"></div>
+                    </div>
+                   <div class="tags-box missing-box">
+                        <h3 style="margin-top:0;">Palabras Clave Faltantes</h3>
+                        <div id="container-faltantes" class="tags-flex"></div>
+                        
+                        <div style="margin-top: auto; width: 100%; border-top: 1px solid #fed7aa; padding-top: 15px; text-align: center;">
+                            <p style="margin: 0 0 12px 0; font-size: 13px; color: #9a3412;">
+                                ⚠️ Tu CV tiene vacíos importantes para esta vacante.
+                            </p>
+                            <button class="btn-primary" style="background-color: #ea580c;" onclick="irAOpciones()">
+                                ✨ Ver opciones para reparar mi CV ahora
+                            </button>
+                        </div>
+                    </div>
+                        
+                        <div style="margin-top: auto; width: 100%; border-top: 1px solid #fed7aa; padding-top: 15px;">
+                            <h4 style="margin: 0 0 5px 0; color: #c2410c; font-size: 14px;">✨ ¡Consigue tu CV Optimizado!</h4>
+                            <p style="margin: 0 0 15px 0; font-size: 12px; color: #9a3412; line-height: 1.4;">
+                                Tu CV no supera los filtros ATS debido a estas palabras faltantes. Descarga nuestras <strong>Plantillas ATS Premium (Word)</strong> para estructurar tu información correctamente y superar los filtros automáticos.
+                            </p>
+                            
+                            <div id="paypal-container-QKA5EWR32WYKL"></div>
+                            
+                            <div style="margin-top: 25px; text-align: center; border-top: 1px dashed #fed7aa; padding-top: 15px;">
+                                <p style="font-size: 13px; color: #64748b; margin-bottom: 10px;">¿Conoces a alguien buscando empleo?</p>
+                                <a href="https://wa.me/?text=¡Hola!%20Encontré%20esta%20herramienta%20increíble%20para%20optimizar%20currículums%20y%20pasar%20los%20filtros%20ATS:%20[AQUÍ_TU_URL_DE_NETLIFY]" 
+                                   target="_blank" 
+                                   style="background-color: #22c55e; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 14px; font-weight: bold; display: inline-block;">
+                                   📱 Compartir CVBoost por WhatsApp
+                                </a>
+                            </div>
+
+                            <script>
+                                paypal.HostedButtons({
+                                    hostedButtonId: "QKA5EWR32WYKL",
+                                    onApprove: function(data, actions) {
+                                        return actions.order.capture().then(function(details) {
+                                            alert('¡Pago completado con éxito, ' + details.payer.name.given_name + '! Redirigiendo a tus descargas...');
+                                            window.location.href = "gracias.html"; 
+                                        });
+                                    },
+                                    onCancel: function(data) {
+                                        alert("La transacción fue cancelada. Si tienes problemas, puedes reintentarlo cuando gustes.");
+                                    },
+                                    onError: function(err) {
+                                        console.error("Error detectado en la pasarela de PayPal:", err);
+                                        alert("Ocurrió un error al procesar el pago. Por favor, revisa tus datos e inténtalo de nuevo.");
+                                    }
+                                }).render("#paypal-container-QKA5EWR32WYKL")
+                            </script>
+                        </div>
+                    </div>
+                </div>
+            
+            <div id="mensaje-inicio" class="card" style="text-align: center;">
+                <p style="color: #64748b; font-size: 16px; margin-bottom: 20px;">
+                    Introduce los requisitos del puesto y tu experiencia en el panel derecho. Nuestro motor identificará las palabras clave que exigen los reclutadores corporativos.
+                </p>
+                <div style="background-color: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 15px; max-width: 450px; margin: 0 auto; text-align: left;">
+                    <h4 style="margin: 0 0 5px 0; color: #1e40af;">💎 Funciones Premium Disponibles:</h4>
+                    <ul style="margin: 0; padding-left: 20px; font-size: 13px; color: #1e3a8a; line-height: 1.6;">
+                        <li>Identificación exacta de vacíos técnicos en el currículum.</li>
+                        <li>Acceso inmediato a formatos de descarga directa en Word optimizados para ATS.</li>
+                        <li>Estructura limpia garantizada para lectura de robots de reclutamiento.</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+
+        <aside class="side-panel">
+            <h3 style="margin-top:0;">1. Requisitos del Puesto</h3>
+            <textarea id="anuncio" placeholder="Pega aquí las funciones y palabras clave del anuncio de empleo..."></textarea>
+
+            <h3>2. Tu Currículum</h3>
+            <textarea id="cv" placeholder="Pega aquí el texto de tu experiencia o perfil profesional..."></textarea>
+
+            <button class="btn-primary" onclick="ejecutarAnalisisConCarga()">Analizar Compatibilidad</button>
+        </aside>
+
+    </div>
+
+    <div class="extra-sections">
+        <div class="card">
+            <h3 class="section-title">⭐ Opiniones de Candidatos</h3>
+            <div class="testimonial-card">
+                <p style="margin:0;">"Pasé de ser rechazado automáticamente a recibir tres llamadas de entrevista la misma semana. Las plantillas ATS son mágicas."</p>
+                <span class="testimonial-author">— Carlos M., Especialista en Ventas Digitales</span>
+            </div>
+            <div class="testimonial-card">
+                <p style="margin:0;">"No sabía que los robots descartaban mi currículum por el diseño. Con la biblioteca de redacción logré armar un perfil ganador."</p>
+                <span class="testimonial-author">— Andrea R., Gestora de Inventarios</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 class="section-title">🔍 Preguntas Frecuentes</h3>
+            <div class="faq-container">
+                <details>
+                    <summary>¿Qué es un filtro ATS?</summary>
+                    <p>Es un software automatizado (Applicant Tracking System) que usan las corporaciones para escanear currículums y descartar automáticamente el 75% de los candidatos si no incluyen palabras clave específicas del puesto.</p>
+                </details>
+                <details>
+                    <summary>¿En qué formato se descargan las plantillas?</summary>
+                    <p>Se descargan en un paquete comprimido (.zip) con los formatos originales en Microsoft Word (.docx), listos para que los edites fácilmente en tu computadora.</p>
+                </details>
+                <details>
+                    <summary>¿El plan premium incluye soporte técnico?</summary>
+                    <p>Sí, de manera exclusiva. Los compradores del plan Premium obtienen un botón de acceso VIP para contactarnos directamente si tienen dudas optimizando sus frases de logro.</p>
+                </details>
+            </div>
+        </div>
+    </div>
+
+    <footer class="app-footer">
+        <div class="footer-links">
+            <span class="footer-link" onclick="abrirLegal('modal-privacidad')">Política de Privacidad</span>
+            <span class="footer-link" onclick="abrirLegal('modal-terminos')">Términos del Servicio</span>
+            <a href="empleos.html" class="highlight-link">🔍 Ver Ofertas Laborales</a>
+        </div>
+        <p>© 2026 CVBoost. Todos los derechos reservados. Optimización profesional de perfiles para procesos de selección corporativos.</p>
+    </footer>
+
+    <div id="modal-privacidad" class="legal-modal">
+        <div class="modal-content">
+            <h3 style="margin-top:0; color:#0f172a;">Política de Privacidad</h3>
+            <p><strong>Última actualización: Junio 2026.</strong></p>
+            <p>En CVBoost nos tomamos muy en serio la seguridad de tu información. Los datos de texto introducidos en nuestro escáner (requisitos de empleo y perfil profesional) se procesan exclusivamente en tiempo real dentro de tu navegador web para calcular los porcentajes de compatibilidad y vacíos de palabras clave.</p>
+            <p>Si eres usuario del Plan Premium y decides utilizar voluntariamente nuestro formulario de contacto técnico o adjuntar tu archivo de currículum, dicha información se recopila únicamente con el propósito de brindarte soporte personalizado y asesoría técnica de redacción. Garantizamos que no almacenamos de forma permanente, vendemos ni distribuimos tu información a terceras empresas de reclutamiento o publicidad.</p>
+            <button class="btn-close-modal" onclick="cerrarLegal('modal-privacidad')">Entendido y Cerrar</button>
+        </div>
+    </div>
+
+    <div id="modal-terminos" class="legal-modal">
+        <div class="modal-content">
+            <h3 style="margin-top:0; color:#0f172a;">Términos y Condiciones del Servicio</h3>
+            <p><strong>Última actualización: Junio 2026.</strong></p>
+            <p>Al acceder y utilizar el software de análisis de CVBoost, aceptas las presentes condiciones:</p>
+            <p><strong>1. Naturaleza del Producto:</strong> CVBoost comercializa infoproductos y herramientas de soporte digital que incluyen plantillas descargables en formato Microsoft Word (.docx) optimizadas estructuralmente para la lectura de sistemas de seguimiento de candidatos (ATS) corporativos.</p>
+            <p><strong>2. Descargas Inmediatas y Reembolsos:</strong> Debido a la naturaleza puramente digital de las descargas directas entregadas tras el pago verificado por la pasarela, el usuario reconoce que una vez suministrado el acceso al archivo comprimido, el servicio se considera completamente ejecutado, por lo que no aplican políticas de desistimiento o reembolsos tradicionales.</p>
+            <button class="btn-close-modal" onclick="cerrarLegal('modal-terminos')">Entendido y Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        function ejecutarAnalisisConCarga() {
+            const anuncio = document.getElementById('anuncio').value;
+            const cv = document.getElementById('cv').value;
+
+            if(!anuncio || !cv) {
+                alert("Por favor, rellena ambos campos para proceder con el escaneo.");
+                return;
+            }
+
+            document.getElementById('mensaje-inicio').style.display = 'none';
+            document.getElementById('pantalla-resultados').style.display = 'none';
+            document.getElementById('pantalla-carga').style.display = 'block';
+
+            setTimeout(() => {
+                document.getElementById('pantalla-carga').style.display = 'none';
+                if (typeof analizarCompatibilidad === "function") {
+                    analizarCompatibilidad();
+                } else {
+                    document.getElementById('pantalla-resultados').style.display = 'block';
+                }
+            }, 2500);
+        }
+
+        function abrirLegal(idModal) {
+            document.getElementById(idModal).style.display = 'flex';
+        }
+        function cerrarLegal(idModal) {
+            document.getElementById(idModal).style.display = 'none';
+        }
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>
